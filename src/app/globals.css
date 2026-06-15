@@ -1,26 +1,286 @@
 @import "tailwindcss";
 
+/* ============================================
+   PSİKOLOJİ KLİNİĞİ — PREMIUM DESIGN SYSTEM
+   Design Tokens | Fluid Typography | Animations
+   ============================================ */
+
+/* ---- CSS Custom Properties / Design Tokens ---- */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Primary — Warm Sage Green */
+  --color-primary-50: #f4f7f4;
+  --color-primary-100: #e3ebe2;
+  --color-primary-200: #c5d7c3;
+  --color-primary-300: #9dbb9a;
+  --color-primary-400: #749c70;
+  --color-primary-500: #5a8256;
+  --color-primary-600: #466744;
+  --color-primary-700: #385237;
+  --color-primary-800: #2f432e;
+  --color-primary-900: #283827;
+  --color-primary-950: #121f12;
+
+  /* Accent — Warm Amber/Gold */
+  --color-accent-50: #fefbe8;
+  --color-accent-100: #fef5c4;
+  --color-accent-200: #fded8c;
+  --color-accent-300: #fce04a;
+  --color-accent-400: #fad01e;
+  --color-accent-500: #eab60a;
+  --color-accent-600: #ca8d05;
+  --color-accent-700: #a16408;
+  --color-accent-800: #854f0e;
+  --color-accent-900: #714112;
+  --color-accent-950: #422106;
+
+  /* Neutral — Warm Gray */
+  --color-neutral-50: #faf9f7;
+  --color-neutral-100: #f3f1ed;
+  --color-neutral-200: #e7e3db;
+  --color-neutral-300: #d5cfc3;
+  --color-neutral-400: #bdb4a4;
+  --color-neutral-500: #a89c8b;
+  --color-neutral-600: #938775;
+  --color-neutral-700: #7a6f62;
+  --color-neutral-800: #655c53;
+  --color-neutral-900: #544d46;
+  --color-neutral-950: #2d2824;
+
+  /* Surface */
+  --surface-primary: #fdfcfb;
+  --surface-secondary: #f7f5f2;
+  --surface-elevated: #ffffff;
+
+  /* Animation durations */
+  --duration-fast: 200ms;
+  --duration-normal: 400ms;
+  --duration-slow: 700ms;
+  --duration-very-slow: 1200ms;
+
+  /* Custom easing */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-back: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-in-out-smooth: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  --ease-apple: cubic-bezier(0.25, 0.1, 0.25, 1);
+
+  /* Z-index */
+  --z-cursor: 9999;
+  --z-overlay: 100;
+  --z-header: 50;
+  --z-canvas: 0;
+  --z-content: 10;
 }
 
+/* ---- Tailwind v4 Theme Extension ---- */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--surface-primary);
+  --color-foreground: var(--color-neutral-900);
+  --color-primary: var(--color-primary-500);
+  --color-primary-50: var(--color-primary-50);
+  --color-primary-100: var(--color-primary-100);
+  --color-primary-200: var(--color-primary-200);
+  --color-primary-300: var(--color-primary-300);
+  --color-primary-400: var(--color-primary-400);
+  --color-primary-500: var(--color-primary-500);
+  --color-primary-600: var(--color-primary-600);
+  --color-primary-700: var(--color-primary-700);
+  --color-primary-800: var(--color-primary-800);
+  --color-primary-900: var(--color-primary-900);
+  --color-primary-950: var(--color-primary-950);
+  --color-accent: var(--color-accent-500);
+  --color-accent-50: var(--color-accent-50);
+  --color-accent-100: var(--color-accent-100);
+  --color-accent-200: var(--color-accent-200);
+  --color-accent-300: var(--color-accent-300);
+  --color-accent-400: var(--color-accent-400);
+  --color-accent-500: var(--color-accent-500);
+  --color-accent-600: var(--color-accent-600);
+  --color-accent-700: var(--color-accent-700);
+  --color-neutral-50: var(--color-neutral-50);
+  --color-neutral-100: var(--color-neutral-100);
+  --color-neutral-200: var(--color-neutral-200);
+  --color-neutral-300: var(--color-neutral-300);
+  --color-neutral-400: var(--color-neutral-400);
+  --color-neutral-500: var(--color-neutral-500);
+  --color-neutral-600: var(--color-neutral-600);
+  --color-neutral-700: var(--color-neutral-700);
+  --color-neutral-800: var(--color-neutral-800);
+  --color-neutral-900: var(--color-neutral-900);
+  --color-neutral-950: var(--color-neutral-950);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ---- Base Reset (sadece gerekli olanlar) ---- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  padding: 0;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--color-neutral-800);
+  background-color: var(--surface-primary);
+  overflow-x: hidden;
+}
+
+/* ---- Typography: Font-family Next.js tarafından html'deki CSS değişkenleri ile sağlanır ---- */
+/* font-body (Inter) → body, p, span, a, button, input, textarea, select */
+/* font-display (Playfair Display) → h1-h6 */
+/* font-accent (Cormorant Garamond) → özel vurgular */
+
+body,
+p,
+span,
+a,
+button,
+input,
+textarea,
+select,
+li,
+label,
+td,
+th,
+blockquote {
+  font-family: var(--font-body, "Inter", system-ui, -apple-system, sans-serif);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display, "Playfair Display", Georgia, "Times New Roman", serif);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--color-neutral-900);
+  margin: 0;
+}
+
+/* ---- Selection ---- */
+::selection {
+  background-color: var(--color-primary-200);
+  color: var(--color-primary-900);
+}
+
+/* ---- Scrollbar ---- */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--color-neutral-100); }
+::-webkit-scrollbar-thumb { background: var(--color-neutral-300); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-neutral-400); }
+
+/* ---- Focus ---- */
+:focus-visible {
+  outline: 2px solid var(--color-primary-400);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ---- Keyframe Animations ---- */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+@keyframes breathe {
+  0%, 100% { transform: scale(1); opacity: 0.6; }
+  50% { transform: scale(1.05); opacity: 1; }
+}
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ---- Utility Classes ---- */
+.container-wide {
+  width: min(100% - 2rem, 1280px);
+  margin-inline: auto;
+}
+.container-narrow {
+  width: min(100% - 2rem, 800px);
+  margin-inline: auto;
+}
+.section-padding {
+  padding-block: clamp(4rem, 3rem + 5vw, 8rem);
+}
+
+/* ---- Gradient Text ---- */
+.gradient-text {
+  background: linear-gradient(135deg, var(--color-primary-600) 0%, var(--color-primary-400) 40%, var(--color-accent-500) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ---- Glass Morphism ---- */
+.glass {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* ---- Noise Texture ---- */
+.noise-overlay::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  opacity: 0.015;
+  pointer-events: none;
+  z-index: 9998;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+}
+
+/* ---- View Transitions API ---- */
+::view-transition-old(root) {
+  animation: fadeOut 0.4s var(--ease-out-expo) forwards;
+}
+::view-transition-new(root) {
+  animation: fadeIn 0.6s var(--ease-out-expo) forwards;
+}
+@keyframes fadeOut {
+  to { opacity: 0; transform: scale(0.98); }
+}
+
+/* ---- Reduced Motion ---- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---- Touch devices: normal cursor ---- */
+@media (hover: none) and (pointer: coarse) {
+  body { cursor: auto; }
+}
+
+/* ---- Desktop: custom cursor ---- */
+@media (hover: hover) and (pointer: fine) {
+  body { cursor: none; }
 }
